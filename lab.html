@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab Workbench – Virtual Physics Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lab">
+<header class="nav"><div class="wrap wide">
+<a class="logo" href="index.html"><i></i>Virtual Physics Lab</a>
+<div class="navtools">
+<label class="sr" for="expSelect">Choose experiment</label>
+<select id="expSelect" class="select">
+<option value="pendulum">Simple &amp; Compound Pendulum</option>
+<option value="projectile">Projectile Motion</option>
+<option value="circuits">Ohm's Law &amp; Circuits</option>
+<option value="refraction">Refraction &amp; Snell's Law</option>
+<option value="doppler">Doppler Effect &amp; Interference</option>
+<option value="double-slit">Young's Double-Slit</option>
+</select>
+<a class="btn btn-ghost small" href="index.html#experiments">Back to Catalog</a>
+<button class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme">☀</button>
+</div></div></header>
+
+<main class="wrap wide">
+<h1 id="expTitle" class="exp-title">Loading experiment…</h1>
+<div class="workspace">
+
+<section class="panel sim" aria-label="Simulation">
+<div class="toolbar" role="toolbar" aria-label="Simulation controls">
+<button class="btn btn-primary small" id="playBtn">Play</button>
+<button class="btn btn-ghost small" id="pauseBtn">Pause</button>
+<button class="btn btn-ghost small" id="resetBtn">Reset</button>
+<label class="check"><input type="checkbox" id="vecToggle" checked> Vectors</label>
+<label class="check"><input type="checkbox" id="formToggle" checked> Formulas</label>
+<button class="btn btn-ghost small" id="fullBtn">Full screen</button>
+</div>
+<div class="canvas-box" id="canvasBox"><canvas id="simCanvas" aria-label="Experiment simulation"></canvas></div>
+<div class="readouts" id="readouts" aria-live="polite"></div>
+</section> 
+
+<aside class="panel ctrl" aria-label="Experiment controls">
+<h2>Controls</h2>
+<div id="controls"></div>
+<button class="btn btn-primary" id="recordBtn">Record Reading</button>
+</aside>
+</div>
+
+<section class="panel tabs-wrap">
+<div class="tabs" role="tablist" aria-label="Experiment details">
+<button role="tab" class="tab" id="tab-theory" aria-selected="true" aria-controls="pane-theory">Theory &amp; Formula</button>
+<button role="tab" class="tab" id="tab-obs" aria-selected="false" aria-controls="pane-obs">Observation Table</button>
+<button role="tab" class="tab" id="tab-quiz" aria-selected="false" aria-controls="pane-quiz">Self-Check Viva Quiz</button>
+</div>
+<div role="tabpanel" id="pane-theory" class="pane" aria-labelledby="tab-theory"></div>
+<div role="tabpanel" id="pane-obs" class="pane" aria-labelledby="tab-obs" hidden>
+<div class="row-actions">
+<button class="btn btn-ghost small" id="clearBtn">Clear observations</button>
+<button class="btn btn-ghost small" id="csvBtn">Export CSV</button>
+</div>
+<div class="table-scroll"><table class="obs" id="obsTable"></table></div>
+<p class="empty" id="obsEmpty">No readings yet. Set your values and press <b>Record Reading</b>.</p>
+</div>
+<div role="tabpanel" id="pane-quiz" class="pane" aria-labelledby="tab-quiz" hidden></div>
+</section>
+</main>
+
+<script src="js/main.js"></script>
+<script src="js/pendulum.js"></script>
+<script src="js/optics.js"></script>
+<script src="js/circuits.js"></script>
+<script src="js/projectile.js"></script>
+<script src="js/doppler.js"></script>
+<script src="js/double-slit.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/physiX-ai.js"></script>
+<script src="js/extras.js"></script>
+<script src="js/scientists.js"></script>
+</body></html>
